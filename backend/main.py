@@ -1,5 +1,5 @@
 import os
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -84,6 +84,43 @@ async def analyze_incident(payload: IncidentInput):
             "nextAction": "Assign to the appropriate technical resolver and establish an update cadence."
         }}
     raise HTTPException(status_code=502, detail="Gemini analysis is temporarily unavailable.")
+
+@app.post("/api/incidents")
+def create_incident(payload: IncidentInput):
+    customers = load("customers")
+    customer = next((item for item in customers if item["name"] == payload.customerName), None)
+    if not customer:
+        raise HTTPException(status_code=404, detail="Customer not found")
+
+    policies = load("sla_policies")
+    policy = next((item for item in policies if item["priority"] == payload.priority), None)
+    if not policy:
+        raise HTTPException(status_code=400, detail="Invalid priority")
+
+    incidents = load("incidents")
+    numeric_ids = [int(item["id"].split("-")[-1]) for item in incidents if item["id"].startswith("INC-")]
+    incident_id = f"INC-{max(numeric_ids, default=1000) + 1}"
+    created_at = datetime.now().astimezone()
+
+    incident = {
+        "id": incident_id,
+        "title": payload.title,
+        "customerId": customer["id"],
+        "customer": customer["name"],
+        "application": payload.application,
+        "priority": payload.priority,
+        "status": "Open",
+        "impact": payload.impact,
+        "urgency": payload.urgency,
+        "createdAt": created_at.isoformat(timespec="seconds"),
+        "responseDeadline": (created_at + timedelta(minutes=policy["responseMinutes"])).isoformat(timespec="seconds"),
+        "resolutionDeadline": (created_at + timedelta(minutes=policy["resolutionMinutes"])).isoformat(timespec="seconds"),
+        "category": "Submitted",
+        "description": payload.description,
+    }
+    incidents.append(incident)
+    save("incidents", incidents)
+    return {"created": True, "incident": evaluate_incident(incident)}
 
 @app.get("/api/sla")
 def sla():

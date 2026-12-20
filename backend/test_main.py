@@ -1,6 +1,7 @@
 from fastapi.testclient import TestClient
 
 from backend.main import app
+from backend.utils.json_store import load, save
 
 client = TestClient(app)
 
@@ -39,6 +40,24 @@ def test_health():
 def test_invalid_incident():
     response = client.post("/api/incidents/analyze", json={"title": "A"})
     assert response.status_code == 422
+
+
+def test_create_incident():
+    original = load("incidents")
+    response = client.post("/api/incidents", json={
+        "title": "Automated test incident",
+        "customerName": "Northstar Banking",
+        "application": "Core Banking API",
+        "description": "Automated API test for incident submission.",
+        "impact": "Medium",
+        "urgency": "Medium",
+        "priority": "P3",
+    })
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["created"] is True
+    assert payload["incident"]["status"] == "Open"
+    save("incidents", original)
 
 
 def test_customer_isolation():
