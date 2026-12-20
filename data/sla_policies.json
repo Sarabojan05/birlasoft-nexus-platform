@@ -1,0 +1,6 @@
+[
+  {"priority":"P1","responseMinutes":15,"resolutionMinutes":240},
+  {"priority":"P2","responseMinutes":30,"resolutionMinutes":480},
+  {"priority":"P3","responseMinutes":120,"resolutionMinutes":1440},
+  {"priority":"P4","responseMinutes":240,"resolutionMinutes":2880}
+]

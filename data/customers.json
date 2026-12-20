@@ -1,0 +1,5 @@
+[
+  {"id":"CUST-001","name":"Northstar Banking","industry":"Banking","tier":"Enterprise","applicationIds":["APP-001","APP-005"]},
+  {"id":"CUST-002","name":"Harbor Health Network","industry":"Healthcare","tier":"Enterprise","applicationIds":["APP-002","APP-004"]},
+  {"id":"CUST-003","name":"BrightMart Retail","industry":"Retail","tier":"Premium","applicationIds":["APP-003","APP-005"]}
+]

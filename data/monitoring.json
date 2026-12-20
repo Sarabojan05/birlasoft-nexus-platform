@@ -1,0 +1,18 @@
+[
+  {"timestamp":"2026-12-20T08:00:00+05:30","application":"Core Banking API","cpu":68,"memory":72,"disk":54,"availability":99.95,"responseTimeMs":420},
+  {"timestamp":"2026-12-20T08:30:00+05:30","application":"Core Banking API","cpu":74,"memory":75,"disk":54,"availability":99.93,"responseTimeMs":460},
+  {"timestamp":"2026-12-20T09:00:00+05:30","application":"Core Banking API","cpu":88,"memory":79,"disk":55,"availability":99.91,"responseTimeMs":610},
+  {"timestamp":"2026-12-20T09:30:00+05:30","application":"Core Banking API","cpu":91,"memory":83,"disk":55,"availability":99.89,"responseTimeMs":720},
+  {"timestamp":"2026-12-20T10:00:00+05:30","application":"Core Banking API","cpu":86,"memory":81,"disk":56,"availability":99.92,"responseTimeMs":540},
+  {"timestamp":"2026-12-20T10:30:00+05:30","application":"Core Banking API","cpu":76,"memory":78,"disk":56,"availability":99.96,"responseTimeMs":480},
+  {"timestamp":"2026-12-20T11:00:00+05:30","application":"Core Banking API","cpu":71,"memory":74,"disk":57,"availability":99.97,"responseTimeMs":410},
+  {"timestamp":"2026-12-20T11:30:00+05:30","application":"Core Banking API","cpu":69,"memory":73,"disk":57,"availability":99.98,"responseTimeMs":390},
+  {"timestamp":"2026-12-20T08:00:00+05:30","application":"Patient Portal","cpu":52,"memory":61,"disk":48,"availability":99.99,"responseTimeMs":280},
+  {"timestamp":"2026-12-20T09:00:00+05:30","application":"Patient Portal","cpu":58,"memory":64,"disk":48,"availability":99.97,"responseTimeMs":310},
+  {"timestamp":"2026-12-20T10:00:00+05:30","application":"Patient Portal","cpu":63,"memory":68,"disk":49,"availability":99.94,"responseTimeMs":360},
+  {"timestamp":"2026-12-20T11:00:00+05:30","application":"Patient Portal","cpu":61,"memory":66,"disk":49,"availability":99.98,"responseTimeMs":330},
+  {"timestamp":"2026-12-20T08:00:00+05:30","application":"Payments Gateway","cpu":45,"memory":58,"disk":44,"availability":99.99,"responseTimeMs":240},
+  {"timestamp":"2026-12-20T09:00:00+05:30","application":"Payments Gateway","cpu":50,"memory":60,"disk":45,"availability":99.98,"responseTimeMs":260},
+  {"timestamp":"2026-12-20T10:00:00+05:30","application":"Payments Gateway","cpu":48,"memory":59,"disk":45,"availability":99.99,"responseTimeMs":250},
+  {"timestamp":"2026-12-20T11:00:00+05:30","application":"Payments Gateway","cpu":46,"memory":57,"disk":46,"availability":99.99,"responseTimeMs":230}
+]
